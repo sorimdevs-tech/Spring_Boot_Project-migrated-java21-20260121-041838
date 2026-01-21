@@ -1,3 +1,4 @@
+// Migrated to Java 21 // TODO: Consider extracting as named constant by Java Migration Accelerator
 package com.business.controllers;
 
 import org.springframework.beans.factory.annotation.Autowired;

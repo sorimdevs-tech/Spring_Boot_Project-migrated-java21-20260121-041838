@@ -1,3 +1,4 @@
+// Migrated to Java 21 // TODO: Consider extracting as named constant by Java Migration Accelerator
 package com.business.services;
 
 import java.util.List;
@@ -16,8 +17,8 @@ public class ProductService
 	private ProductRepository productRepository;
 
 	//add product
-	public void addProduct(Product p)
-	{
+	public void addProduct(Product p) {
+        Objects.requireNonNull(p, "p cannot be null");
 		this.productRepository.save(p);
 	}
 

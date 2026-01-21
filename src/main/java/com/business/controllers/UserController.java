@@ -1,3 +1,4 @@
+// Migrated to Java 21 // TODO: Consider extracting as named constant by Java Migration Accelerator
 package com.business.controllers;
 
 import java.util.List;
@@ -23,8 +24,8 @@ public class UserController
 	private ProductRepository productRepository;
 	
 	@GetMapping("/userlogin")
-	public String allProduct(Model model)
-	{
+	public String allProduct(Model model) {
+        Objects.requireNonNull(model, "model cannot be null");
 		List<Product>product=(List<Product>) productRepository.findAll();
 		model.addAttribute("products", product);
 		return "All_Product";

@@ -1,3 +1,4 @@
+// Migrated to Java 21 // TODO: Consider extracting as named constant by Java Migration Accelerator
 package com.business.services;
 
 import java.util.List;
@@ -35,8 +36,8 @@ public class AdminService
 	}
 
 	//	//Update Admin
-	public void updateAdmin(Admin admin,int id)
-	{
+	public void updateAdmin(Admin admin,int id) {
+        Objects.requireNonNull(admin, "admin cannot be null");
 		for(Admin ad:getAll())
 		{
 			if(ad.getAdminId()==id)
@@ -56,8 +57,9 @@ public class AdminService
 		this.adminRepository.save(admin);
 	}
 
-public boolean validateAdminCredentials(String email,String password)
-{
+public boolean validateAdminCredentials(String email,String password) {
+        Objects.requireNonNull(password, "password cannot be null");
+        Objects.requireNonNull(email, "email cannot be null");
 	Admin admin=adminRepository.findByadminEmail(email);
 	if(admin!=null &&  admin.getAdminPassword().equals(password))
 	{

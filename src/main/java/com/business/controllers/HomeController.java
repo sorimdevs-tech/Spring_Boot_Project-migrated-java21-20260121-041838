@@ -1,3 +1,4 @@
+// Migrated to Java 21 // TODO: Consider extracting as named constant by Java Migration Accelerator
 package com.business.controllers;
 
 import org.springframework.stereotype.Controller;
@@ -16,8 +17,8 @@ public class HomeController
 	}
 
 	@GetMapping("/products")
-	public String products( Model model)
-	{ 
+	public String products( Model model) {
+        Objects.requireNonNull(model, "model cannot be null"); 
 		
 		return "Products";
 	}

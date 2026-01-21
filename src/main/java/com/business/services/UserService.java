@@ -1,3 +1,4 @@
+// Migrated to Java 21 // TODO: Consider extracting as named constant by Java Migration Accelerator
 package com.business.services;
 
 import java.util.List;
@@ -30,8 +31,8 @@ private UserRepository userRepository;
 		}
 		
 		//Update
-		public void updateUser(User user,int id)
-		{
+		public void updateUser(User user,int id) {
+        Objects.requireNonNull(user, "user cannot be null");
 			user.setUserId(id);
 			 this.userRepository.save(user);
 		}
